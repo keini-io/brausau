@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="48" viewBox="0 0 240 48">
+  <!-- Warm hardwood floor tile: three plank rows with staggered seams and grain. -->
+  <defs>
+    <filter id="grain" x="0" y="0" width="1" height="1">
+      <feTurbulence type="fractalNoise" baseFrequency=".006 .32" numOctaves="3" seed="11" stitchTiles="stitch"/>
+      <feColorMatrix values="0 0 0 0 .18  0 0 0 0 .07  0 0 0 0 .03  1.6 0 0 0 -.6"/>
+    </filter>
+  </defs>
+  <rect width="240" height="16" fill="#8a4421"/>
+  <rect y="16" width="240" height="16" fill="#7a381a"/>
+  <rect y="32" width="240" height="16" fill="#93502a"/>
+  <rect width="240" height="48" filter="url(#grain)" opacity=".55"/>
+  <g fill="#3e1a0b">
+    <rect y="15.4" width="240" height="1.2"/>
+    <rect y="31.4" width="240" height="1.2"/>
+    <rect y="47.4" width="240" height=".6"/>
+    <rect y="0" width="240" height=".6"/>
+    <rect x="70" y="0" width="1.2" height="16"/>
+    <rect x="190" y="0" width="1.2" height="16"/>
+    <rect x="12" y="16" width="1.2" height="16"/>
+    <rect x="132" y="16" width="1.2" height="16"/>
+    <rect x="100" y="32" width="1.2" height="16"/>
+    <rect x="218" y="32" width="1.2" height="16"/>
+  </g>
+  <g fill="#c07a48" opacity=".35">
+    <rect y="1" width="240" height=".8"/>
+    <rect y="17" width="240" height=".8"/>
+    <rect y="33" width="240" height=".8"/>
+  </g>
+</svg>

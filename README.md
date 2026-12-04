@@ -25,7 +25,7 @@ Units are hardcoded in the generator: `Alc` gets ` Vol. % Alc`, `Stammwürze` ge
 - `site/assets/logo_v2.svg` is loaded as the home-page logo image.
 - `site/assets/favicon.svg` adapts between a black mark in light mode and a white mark in dark mode; `apple-touch-icon.png` is the square PNG fallback.
 - `site/assets/fonts/` contains the Skranji fonts (WOFF2) and license.
-- `site/assets/css/` contains the stylesheets for the generated pages: `beer-list.css` (beer list and 404 page) and `beer-detail.css` (detail pages). The generator adds a content hash to each stylesheet link, so browsers pick up changes right after a deploy.
+- `site/assets/css/` contains the stylesheets: `room.css` (shared old-school living-room theme: striped wallpaper, crown moulding, wainscoting, wood floor, gilded `.frame`, tufted `.leather` and brass nav plaques; used by every page including the home page), `beer-list.css` (beer list and 404 page) and `beer-detail.css` (detail pages). The theme's background tiles are SVGs in `site/assets/room/`. The generator adds a content hash to each stylesheet link, so browsers pick up changes right after a deploy.
 - The workflow generates a randomly arranged crown-cap index at `/beers/`, detail pages at `/beers/<ID>/`, and a `404.html` page shown for missing pages (for example, a beer that was hidden). It copies the home page and assets into the published output.
 - Pages include Open Graph tags, so shared links show a title and image in messengers. Absolute preview URLs come from `SITE_URL`, which the workflow sets to the Pages URL.
 

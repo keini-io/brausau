@@ -418,9 +418,9 @@ def render_beer_index(beers: list[Beer]) -> str:
             "</a>"
             for beer in beers
         )
-        content = f'<div class="beer-grid" id="beer-grid">{cards}</div>'
+        content = f'<div class="beer-grid frame" id="beer-grid">{cards}</div>'
     else:
-        content = '<p class="empty">Gerade ist kein Bier verfügbar.</p>'
+        content = '<p class="empty frame">Gerade ist kein Bier verfügbar.</p>'
 
     title = "Was trinkst du gerade?"
     description = "Die Brausau-Bierliste."
@@ -433,12 +433,13 @@ def render_beer_index(beers: list[Beer]) -> str:
   <title>{title} | Brausau</title>
   {link_preview(title, description, "beers/")}
   {head_links("../")}
+  {stylesheet("../", "room.css")}
   {stylesheet("../", "beer-list.css")}
 </head>
 <body>
 <main>
   <nav><a href="../">← Startseite</a></nav>
-  <h1>{title}</h1>
+  <h1 class="leather">{title}</h1>
   {content}
 </main>
 <script>
@@ -518,12 +519,13 @@ def render_beer_detail(beer: Beer) -> str:
   {link_preview(beer.name, description, f"beers/{beer.id}/")}
   {head_links("../../")}
   <link rel="preload" href="../../assets/fonts/Skranji-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  {stylesheet("../../", "room.css")}
   {stylesheet("../../", "beer-detail.css")}
 </head>
 <body style="--beer-color: {beer.color}">
 <main>
   <nav><a href="../">andere Farbe</a></nav>
-  <article class="beer-profile">
+  <article class="beer-profile frame">
     <header class="hero">
       <div class="hero-copy">
         <p class="eyebrow">Brausau · Bierportrait</p>
@@ -532,7 +534,7 @@ def render_beer_detail(beer: Beer) -> str:
       </div>
       <div class="glass-feature">
         <div class="glass-visual">{render_glass(beer)}</div>
-        <div class="glass-caption">
+        <div class="glass-caption leather">
           <p class="recommendation-label">Die Sau empfiehlt</p>
           {recommendation}
         </div>
@@ -562,13 +564,14 @@ def render_not_found() -> str:
   <meta name="robots" content="noindex">
   <title>Nicht gefunden | Brausau</title>
   {head_links(prefix)}
+  {stylesheet(prefix, "room.css")}
   {stylesheet(prefix, "beer-list.css")}
 </head>
 <body>
 <main>
   <nav><a href="{prefix}">← Startseite</a></nav>
-  <h1>Hier ist nichts mehr im Glas.</h1>
-  <p class="empty">Diese Seite gibt es nicht (mehr). Vielleicht ist das Bier schon ausgetrunken.
+  <h1 class="leather">Hier ist nichts mehr im Glas.</h1>
+  <p class="empty frame">Diese Seite gibt es nicht (mehr). Vielleicht ist das Bier schon ausgetrunken.
   <a href="{prefix}beers/">Zur Bierliste</a></p>
 </main>
 </body>

@@ -1,0 +1,133 @@
+/* Shared "old-school living room" theme: striped wallpaper, crown moulding,
+   white wainscoting, wood floor, gilded frames, tufted leather and brass. */
+@font-face { font-family: Skranji; src: url("../fonts/Skranji-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --mint: #a6d5cf;
+  --olive: #b2ad82;
+  --cream: #f7f4ec;
+  --mat: #faf8f2;
+  --ink: #2f2519;
+  --ink-soft: #6b5a42;
+  --gold: #c39d4f;
+  --gold-light: #ecd592;
+  --gold-dark: #6d5022;
+  --leather: #a4532a;
+  --leather-light: #c8743d;
+  --leather-dark: #6c3217;
+  --nail: #efe9dc;
+  --brass: #d5b75e;
+  --walnut: #3b1b0e;
+  --wainscot-h: 170px;
+  --floor-h: 72px;
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--mint);
+  font-family: Georgia, "Times New Roman", serif;
+  font-synthesis: none;
+}
+* { box-sizing: border-box; }
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: url("../room/wallpaper.svg") 0 0 / 120px 120px repeat, var(--mint);
+}
+/* crown moulding */
+body::before {
+  height: 30px;
+  flex: none;
+  content: "";
+  background:
+    linear-gradient(to bottom, #fffefb 0 5px, #e4ded0 5px 6px, #fbf9f4 6px 13px, #d9d2c1 13px 14px, #f6f3eb 14px 22px, #fffefb 22px 24px, #cfc7b4 24px 26px, rgb(0 0 0 / 16%) 26px, transparent 30px);
+}
+/* wainscoting and floor */
+body::after {
+  height: calc(var(--wainscot-h) + var(--floor-h));
+  flex: none;
+  margin-top: 3rem;
+  content: "";
+  background:
+    linear-gradient(to bottom, transparent var(--wainscot-h), rgb(0 0 0 / 35%) var(--wainscot-h), transparent calc(var(--wainscot-h) + 10px)),
+    radial-gradient(ellipse 30% 40% at 70% 100%, rgb(255 196 120 / 28%), transparent),
+    url("../room/wainscot.svg") 0 0 / auto var(--wainscot-h) repeat-x,
+    url("../room/floor.svg") 0 var(--wainscot-h) / auto calc(var(--floor-h) / 1.5) repeat;
+  box-shadow: 0 -4px 6px rgb(0 0 0 / 10%);
+}
+main { flex: 1 0 auto; }
+
+/* Gilded, beaded picture frame with a cream mat. */
+.frame {
+  position: relative;
+  border: 14px solid transparent;
+  background:
+    linear-gradient(var(--mat), #f1ece1) padding-box,
+    radial-gradient(circle at 45% 40%, #fbeab0 0 1.2px, var(--gold) 2.2px, var(--gold-dark) 3.6px) 0 0 / 7px 7px border-box;
+  box-shadow:
+    inset 0 0 0 1px #cbbf9f,
+    inset 3px 4px 10px rgb(60 40 10 / 18%),
+    0 0 0 2px var(--gold-dark),
+    0 0 0 4px var(--gold-light),
+    0 0 0 6px var(--gold),
+    0 0 0 8px var(--gold-dark),
+    6px 10px 18px 8px rgb(30 50 45 / 38%);
+}
+
+/* Cognac tufted leather with nailhead trim. */
+.leather {
+  position: relative;
+  isolation: isolate;
+  border-radius: .9rem;
+  color: #fbf1e2;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgb(255 214 170 / 30%), transparent 60%),
+    linear-gradient(160deg, var(--leather-light), var(--leather) 50%, var(--leather-dark));
+  box-shadow: inset 0 -6px 12px rgb(60 20 5 / 35%), inset 0 2px 3px rgb(255 220 180 / 30%), 0 6px 14px rgb(40 15 5 / 35%);
+  text-shadow: 0 1px 1px rgb(50 15 0 / 45%);
+}
+.leather::after {
+  position: absolute;
+  inset: 6px;
+  z-index: -1;
+  content: "";
+  border: 3px dotted var(--nail);
+  border-radius: calc(.9rem - 5px);
+  filter: drop-shadow(0 1px 0 rgb(60 20 5 / 60%));
+  pointer-events: none;
+}
+.tufted {
+  background:
+    radial-gradient(circle at var(--tuft-l, 30%) var(--tuft-t, 30%), #f6f1e6 0 2.5px, rgb(70 25 8 / 55%) 3.5px, transparent 7px),
+    radial-gradient(circle at var(--tuft-r, 70%) var(--tuft-t, 30%), #f6f1e6 0 2.5px, rgb(70 25 8 / 55%) 3.5px, transparent 7px),
+    radial-gradient(circle at var(--tuft-l, 30%) var(--tuft-b, 72%), #f6f1e6 0 2.5px, rgb(70 25 8 / 55%) 3.5px, transparent 7px),
+    radial-gradient(circle at var(--tuft-r, 70%) var(--tuft-b, 72%), #f6f1e6 0 2.5px, rgb(70 25 8 / 55%) 3.5px, transparent 7px),
+    radial-gradient(ellipse at 30% 20%, rgb(255 214 170 / 30%), transparent 60%),
+    linear-gradient(160deg, var(--leather-light), var(--leather) 50%, var(--leather-dark));
+}
+
+/* Small brass plate, used for navigation links. */
+.plaque, nav a {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .4rem .9rem;
+  border-radius: .35rem;
+  color: #3f2c0c;
+  background: linear-gradient(170deg, #f1dc94, var(--brass) 45%, #a9862f);
+  box-shadow: inset 0 1px 0 rgb(255 250 220 / 80%), inset 0 -1px 0 rgb(80 55 10 / 50%), 0 0 0 1px #8a6a24, 0 3px 6px rgb(30 50 45 / 35%);
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-decoration: none;
+  text-shadow: 0 1px 0 rgb(255 245 210 / 70%);
+}
+nav a:hover, nav a:focus-visible { background: linear-gradient(170deg, #f8e7aa, #e0c46c 45%, #b8953a); }
+
+@media (max-width: 600px) {
+  :root { --wainscot-h: 120px; --floor-h: 54px; }
+  body::before { height: 22px; }
+  body::after { margin-top: 2rem; }
+  .frame { border-width: 10px; }
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="170" viewBox="0 0 240 170">
+  <!-- White wainscoting tile: chair rail, raised moulding panel, baseboard. -->
+  <defs>
+    <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f1eee5"/>
+      <stop offset="1" stop-color="#f7f5ef"/>
+    </linearGradient>
+    <linearGradient id="railShadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="170" fill="url(#field)"/>
+
+  <!-- chair rail -->
+  <rect width="240" height="14" fill="#faf8f2"/>
+  <rect width="240" height="1.5" fill="#fffefb"/>
+  <rect y="5" width="240" height="1.2" fill="#dcd5c5"/>
+  <rect y="7" width="240" height="1" fill="#fffefb"/>
+  <rect y="12" width="240" height="2" fill="#cdc5b2"/>
+  <rect y="14" width="240" height="7" fill="url(#railShadow)"/>
+
+  <!-- raised panel moulding: light top/left, shadow bottom/right -->
+  <path d="M21 125V33h198" fill="none" stroke="#fffefa" stroke-width="2"/>
+  <path d="M219 33v92H21" fill="none" stroke="#cfc7b4" stroke-width="2"/>
+  <rect x="24" y="36" width="192" height="86" fill="none" stroke="#e3ddcf" stroke-width="3"/>
+  <path d="M27 119V39h186" fill="none" stroke="#d2cab8" stroke-width="1.2"/>
+  <path d="M213 39v80H27" fill="none" stroke="#fffefa" stroke-width="1.2"/>
+
+  <!-- baseboard -->
+  <rect y="138" width="240" height="32" fill="#f9f7f1"/>
+  <rect y="137" width="240" height="1.5" fill="#d6cfbe"/>
+  <rect y="139.5" width="240" height="1.5" fill="#fffefa"/>
+  <rect y="145" width="240" height="1" fill="#e2dccf"/>
+  <rect y="166" width="240" height="4" fill="#c8bfac"/>
+</svg>

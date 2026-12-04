@@ -7,39 +7,41 @@
   <title>Brausau</title>
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=2">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/room.css?v=1">
   <style>
-    :root {
-      color-scheme: light;
-      color: #20251f;
-      background: #f5f6f2;
-      font-family: system-ui, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    body {
-      min-height: 100vh;
-      margin: 0;
+    main {
       display: grid;
       place-items: center;
-      padding: 2rem;
+      align-content: center;
+      gap: 2.75rem;
+      padding: 3rem 1.5rem 0;
+      text-align: center;
     }
-    main { width: min(680px, 100%); text-align: center; }
-    .logo { display: block; width: min(100%, 530px); height: auto; margin: 0 auto 2rem; }
-    a {
+    .frame { width: min(620px, 100%); padding: clamp(1.5rem, 6vw, 3.25rem); }
+    .logo { display: block; width: 100%; height: auto; mix-blend-mode: multiply; }
+    .viva {
       display: inline-block;
-      padding: .8rem 1.25rem;
-      border-radius: .5rem;
-      background: #31513b;
-      color: white;
+      min-width: 14rem;
+      padding: 2rem 3.25rem 2.1rem;
+      border-radius: 1.4rem 1.4rem .9rem .9rem;
+      font-family: Skranji, Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: .02em;
       text-decoration: none;
-      font-weight: 650;
+      --tuft-l: 12%; --tuft-r: 88%; --tuft-t: 30%; --tuft-b: 70%;
+      transition: transform .18s ease, filter .18s ease;
     }
-    a:hover, a:focus-visible { background: #243e2d; }
+    .viva::after { border-radius: 1.1rem 1.1rem .6rem .6rem; }
+    .viva:hover, .viva:focus-visible { filter: brightness(1.08) saturate(1.05); transform: translateY(-2px); }
+    .viva:focus-visible { outline: 3px solid var(--gold-light); outline-offset: 4px; }
+    @media (prefers-reduced-motion: reduce) { .viva { transition: none; } }
   </style>
 </head>
 <body>
   <main>
-    <img class="logo" src="assets/logo_v2.svg" alt="Brausau logo">
-    <a href="beers/">Viva!</a>
+    <div class="frame"><img class="logo" src="assets/logo_v2.svg" alt="Brausau logo"></div>
+    <a class="viva leather tufted" href="beers/">Viva!</a>
   </main>
 </body>
 </html>
